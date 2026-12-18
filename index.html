@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>จับฉลากลำดับการเตะจุดโทษ | หุ่นยนต์บังคับมือซ้อมเตะจุดโทษ</title>
+<meta name="description" content="สุ่มลำดับการเตะจุดโทษ 5 ลูก ตามกติกาการแข่งขันหุ่นยนต์บังคับมือซ้อมเตะจุดโทษ ระดับมัธยมศึกษา แสดงผลบนสนามพร้อมเลขลำดับ">
+<meta property="og:title" content="จับฉลากลำดับการเตะจุดโทษ">
+<meta property="og:description" content="สุ่มลำดับการเตะ 5 ลูก แสดงบนสนาม ทุกทีมใช้ลำดับเดียวกัน">
+<meta name="theme-color" content="#2F6B34">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFD60A'/%3E%3Ctext x='32' y='47' font-family='Arial' font-weight='700' font-size='42' text-anchor='middle' fill='%2315241A'%3E1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/chakra-petch@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/chakra-petch@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/chakra-petch@5/700.css">
+<style>
+  :root{
+    --paper:#EDF1EA;
+    --ink:#15241A;
+    --muted:#56685B;
+    --rule:#C7D2C3;
+    --turf:#2F6B34;
+    --turf-2:#2A6230;
+    --chalk:#F3F6EF;
+    --lot:#FFD60A;
+    --lot-deep:#E0B800;
+    --goal:#D7263D;
+    --font:"Chakra Petch", "Sukhumvit Set", "Thonburi", "Leelawadee UI", "Tahoma", sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font);
+    font-size:17px;
+    line-height:1.55;
+  }
+  button{font:inherit;color:inherit}
+  :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+
+  .wrap{max-width:1320px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 40px}
+
+  /* ---------- header ---------- */
+  .top{
+    display:flex;gap:16px 24px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;
+    padding-bottom:14px;margin-bottom:18px;border-bottom:2px solid var(--ink);
+  }
+  h1{margin:0;font-size:clamp(26px,3.4vw,40px);line-height:1.15;font-weight:700;letter-spacing:-.01em}
+  .sub{margin:4px 0 0;color:var(--muted);font-size:15px;max-width:80ch}
+  .tools{display:flex;gap:8px}
+  .tool{
+    background:transparent;border:1.5px solid var(--ink);border-radius:999px;
+    padding:6px 14px;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap;
+  }
+  .tool:hover{background:var(--ink);color:var(--paper)}
+  .tool[aria-pressed="false"]{opacity:.6}
+
+  /* ---------- layout ---------- */
+  main{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:28px 36px;align-items:start}
+  @media (max-width:900px){ main{grid-template-columns:1fr} }
+
+  .pitch{margin:0}
+  .pitch svg{
+    display:block;margin:0 auto;
+    width:min(100%, calc(100svh - 190px));min-width:280px;
+    height:auto;aspect-ratio:1/1;
+    border-radius:10px;
+    box-shadow:0 1px 0 #fff inset, 0 18px 40px -22px rgba(21,36,26,.55);
+  }
+  .pitch figcaption{margin:10px auto 0;text-align:center;color:var(--muted);font-size:14px}
+  .key{display:inline-flex;align-items:center;gap:6px;margin:0 10px;white-space:nowrap}
+  .swatch{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px}
+  .swatch.lot{background:var(--lot)}
+  .swatch.ball{background:#CFE33A;border-radius:50%;box-shadow:inset 0 0 0 3px #F4A21A}
+
+  /* SVG text */
+  svg text{font-family:var(--font)}
+  .pos-label{fill:var(--chalk);font-size:28px;font-weight:600;text-anchor:middle}
+  .pos-label .n{font-size:42px;font-weight:700}
+  .field-label{fill:var(--chalk);font-size:26px;font-weight:600;text-anchor:middle;opacity:.85}
+  .start-label{fill:#fff;font-size:58px;font-weight:700;text-anchor:middle}
+
+  .tag-body{transform-box:fill-box;transform-origin:50% 100%;cursor:default}
+  .tag-box{fill:rgba(255,255,255,.08);stroke:var(--chalk);stroke-width:4;stroke-dasharray:12 9;transition:fill .15s}
+  .tag-tip{fill:var(--chalk);opacity:.55}
+  .tag-cap{font-size:24px;font-weight:600;text-anchor:middle;fill:var(--chalk);opacity:.8}
+  .tag-num{font-size:86px;font-weight:700;text-anchor:middle;fill:var(--chalk)}
+  .tag.spin .tag-box{fill:var(--chalk);stroke:var(--chalk);stroke-dasharray:none}
+  .tag.spin .tag-num,.tag.spin .tag-cap{fill:var(--muted);opacity:1}
+  .tag.spin .tag-tip{fill:var(--chalk);opacity:1}
+  .tag.locked .tag-box{fill:var(--lot);stroke:var(--lot-deep);stroke-dasharray:none}
+  .tag.locked .tag-num,.tag.locked .tag-cap{fill:var(--ink);opacity:1}
+  .tag.locked .tag-tip{fill:var(--lot);opacity:1}
+  .tag.hl .tag-box{stroke:#fff;stroke-width:9}
+  .tag.pop .tag-body{animation:pop .5s cubic-bezier(.2,1.7,.45,1)}
+  @keyframes pop{0%{transform:scale(.55)}100%{transform:scale(1)}}
+  .spot.hl .spot-ring{opacity:1}
+  .spot-ring{opacity:0;transition:opacity .15s}
+
+  /* ---------- panel ---------- */
+  .panel{display:flex;flex-direction:column;gap:18px}
+  .draw{
+    width:100%;min-height:68px;border:0;border-radius:14px;cursor:pointer;
+    background:var(--lot);color:var(--ink);
+    font-size:27px;font-weight:700;letter-spacing:.01em;
+    box-shadow:0 5px 0 var(--lot-deep);
+    transition:transform .08s, box-shadow .08s;
+  }
+  .draw:hover{filter:brightness(1.04)}
+  .draw:active{transform:translateY(4px);box-shadow:0 1px 0 var(--lot-deep)}
+  .draw:disabled{cursor:progress;filter:saturate(.6);transform:translateY(4px);box-shadow:0 1px 0 var(--lot-deep)}
+  .hint{margin:-8px 0 0;color:var(--muted);font-size:14px}
+  @media (hover:none){ .hint .kbd{display:none} }
+  .status{margin:0;font-size:15px;color:var(--muted);min-height:1.55em}
+
+  .seq-title{margin:0 0 6px;font-size:19px;font-weight:700}
+  .seq{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+  .seq li{display:flex;align-items:center;gap:14px}
+  .seq .step{padding:9px 0;color:var(--muted);font-size:15px}
+  .seq .step::before{
+    content:"";flex:0 0 auto;width:42px;height:22px;border-radius:5px;background:var(--goal);
+  }
+  .seq .kick{padding:8px 0;border-bottom:1px solid var(--rule);border-top:1px solid var(--rule);margin-top:-1px}
+  .seq .loop{padding:3px 0;color:var(--muted);font-size:14px}
+  .seq .loop::before{content:"⟲";width:42px;text-align:center;font-size:20px;line-height:1;color:var(--turf)}
+  .k{
+    flex:0 0 auto;width:42px;height:42px;border-radius:8px;display:grid;place-items:center;
+    background:var(--lot);font-size:26px;font-weight:700;line-height:1;
+  }
+  .what{font-size:18px}
+  .what b{display:inline-block;min-width:1.2em;font-size:30px;line-height:1;margin-left:6px;vertical-align:-3px}
+  .kick.pending .what b{color:var(--rule)}
+  .kick.flash{animation:flash .7s ease-out}
+  @keyframes flash{0%{background:rgba(255,214,10,.55)}100%{background:transparent}}
+  .kick.hl{background:rgba(255,214,10,.28)}
+
+  .actions{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{
+    flex:1 1 140px;min-height:44px;padding:8px 14px;border-radius:10px;cursor:pointer;
+    background:transparent;border:1.5px solid var(--ink);font-size:16px;font-weight:600;
+  }
+  .btn:hover:not(:disabled){background:var(--ink);color:var(--paper)}
+  .btn:disabled{opacity:.35;cursor:not-allowed}
+
+  details.history{border-top:1px solid var(--rule);padding-top:10px}
+  details.history summary{cursor:pointer;font-weight:600;font-size:16px}
+  .history p{margin:6px 0 8px;color:var(--muted);font-size:14px}
+  .hist-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:260px;overflow:auto}
+  .hist-list button{
+    width:100%;display:flex;justify-content:space-between;gap:10px;text-align:left;cursor:pointer;
+    background:rgba(255,255,255,.55);border:1px solid var(--rule);border-radius:8px;padding:6px 10px;font-size:15px;
+  }
+  .hist-list button:hover{border-color:var(--ink)}
+  .hist-list .digits{font-weight:700;letter-spacing:.18em}
+  .link-btn{background:none;border:0;padding:4px 0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:14px}
+
+  /* ---------- notes ---------- */
+  .notes{margin-top:34px;padding-top:16px;border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px 32px}
+  .note{margin:0;font-size:15px;color:var(--muted);max-width:60ch}
+  .note strong{color:var(--ink);display:block;font-size:15px}
+  footer{margin-top:22px;font-size:13px;color:var(--muted)}
+
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+    background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:16px;font-weight:600;
+    transition:opacity .2s, transform .2s;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* fullscreen: give the field all the height */
+  :fullscreen .wrap{max-width:none;padding-top:12px}
+  :fullscreen .notes, :fullscreen footer{display:none}
+
+  @media (prefers-reduced-motion:reduce){
+    .tag.pop .tag-body,.kick.flash{animation:none}
+    .draw,.toast{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>จับฉลากลำดับการเตะจุดโทษ</h1>
+      <p class="sub">หุ่นยนต์บังคับมือซ้อมเตะจุดโทษ (Penalty Kick Training Robot) ระดับมัธยมศึกษา ตามกติกาข้อ 3.5 ทุกทีมใช้ลำดับเดียวกัน</p>
+    </div>
+    <div class="tools">
+      <button class="tool" id="soundBtn" type="button" aria-pressed="true">เสียง: เปิด</button>
+      <button class="tool" id="fsBtn" type="button">เต็มจอ</button>
+    </div>
+  </header>
+
+  <main>
+    <figure class="pitch">
+      <svg id="field" viewBox="0 0 1200 1200" role="img" aria-labelledby="fieldTitle">
+        <title id="fieldTitle">สนามแข่งขัน 120 × 120 ซม. แสดงลูกบอลตำแหน่งที่ 1 ถึง 5 และป้ายลำดับการเตะ</title>
+        <defs>
+          <pattern id="net" width="22" height="22" patternUnits="userSpaceOnUse">
+            <path d="M0 0L22 22M22 0L0 22" stroke="rgba(255,255,255,.28)" stroke-width="2"/>
+          </pattern>
+          <radialGradient id="felt" cx="35%" cy="30%" r="75%">
+            <stop offset="0" stop-color="#EEF77A"/>
+            <stop offset=".6" stop-color="#CFE33A"/>
+            <stop offset="1" stop-color="#9DB421"/>
+          </radialGradient>
+          <radialGradient id="pipe" cx="40%" cy="35%" r="70%">
+            <stop offset="0" stop-color="#FFFFFF"/>
+            <stop offset="1" stop-color="#BFC6C9"/>
+          </radialGradient>
+          <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse">
+            <path d="M0 0L10 5L0 10z" fill="#F3F6EF"/>
+          </marker>
+          <clipPath id="ballClip"><circle r="33"/></clipPath>
+        </defs>
+
+        <!-- turf -->
+        <rect width="1200" height="1200" fill="#2F6B34"/>
+        <g fill="#2A6230">
+          <rect y="100" width="1200" height="100"/><rect y="300" width="1200" height="100"/>
+          <rect y="500" width="1200" height="100"/><rect y="700" width="1200" height="100"/>
+          <rect y="900" width="1200" height="100"/><rect y="1100" width="1200" height="100"/>
+        </g>
+
+        <!-- goal (40 cm wide) -->
+        <rect x="400" y="0" width="400" height="110" fill="#D7263D"/>
+        <rect x="400" y="0" width="400" height="110" fill="url(#net)"/>
+        <text class="field-label" x="600" y="68" fill="#fff" style="fill:#fff">ประตู 40 ซม.</text>
+
+        <!-- markings -->
+        <g fill="none" stroke="#F3F6EF" stroke-width="8">
+          <line x1="0" y1="110" x2="1200" y2="110"/>
+          <rect x="330" y="110" width="540" height="190"/>
+          <path d="M510 300A90 90 0 0 0 690 300"/>
+        </g>
+
+        <!-- order tags + balls (built by script) -->
+        <g id="spots"></g>
+        <g id="tags"></g>
+
+        <!-- agility poles: loop either way -->
+        <g id="poles"></g>
+
+        <!-- start box -->
+        <rect x="480" y="880" width="240" height="320" fill="#D7263D"/>
+        <text class="start-label" x="600" y="1060">Start</text>
+
+        <!-- border -->
+        <rect x="5" y="5" width="1190" height="1190" fill="none" stroke="#F3F6EF" stroke-width="10"/>
+      </svg>
+      <figcaption>
+        <span class="key"><span class="swatch lot"></span>ป้ายเหลือง = ลำดับการเตะ</span>
+        <span class="key"><span class="swatch ball"></span>ลูกเทนนิส = ตำแหน่งที่ 1–5</span>
+      </figcaption>
+    </figure>
+
+    <section class="panel" aria-label="ผลการจับฉลาก">
+      <button class="draw" id="drawBtn" type="button">จับฉลาก</button>
+      <p class="hint">สุ่มลำดับการเตะทั้ง 5 ลูกในครั้งเดียว<span class="kbd"> หรือกด Space</span></p>
+      <p class="status" id="status" aria-live="polite">ยังไม่ได้จับฉลาก</p>
+
+      <div>
+        <h2 class="seq-title">ลำดับการเตะ</h2>
+        <ol class="seq" id="seq">
+          <li class="step">ออกจากกรอบ Start</li>
+        </ol>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="copyText" type="button" disabled>คัดลอกผล</button>
+        <button class="btn" id="copyLink" type="button" disabled>คัดลอกลิงก์</button>
+      </div>
+
+      <details class="history" id="history">
+        <summary>ประวัติการจับฉลาก (<span id="histCount">0</span>)</summary>
+        <p>ตัวเลขคือตำแหน่งที่ต้องเตะ เรียงจากลำดับที่ 1 ถึง 5 กดเพื่อแสดงบนสนามอีกครั้ง</p>
+        <ul class="hist-list" id="histList"></ul>
+        <button class="link-btn" id="clearHist" type="button">ล้างประวัติ</button>
+      </details>
+    </section>
+  </main>
+
+  <section class="notes" aria-label="กติกาที่เกี่ยวข้อง">
+    <p class="note"><strong>ข้อ 3.5 จับฉลากครั้งเดียว</strong>กรรมการจับฉลากหลังหมดเวลาฝึกซ้อม ก่อนการแข่งขันครั้งที่ 1 ทุกทีมใช้ลำดับนี้เป็นบรรทัดฐานเดียวกัน</p>
+    <p class="note"><strong>ข้อ 3.7 วนอ้อมเสาก่อนเตะลูกถัดไป</strong>เตะเสร็จแต่ละลูกต้องวนอ้อมเสาฝึกความคล่องตัวฝั่งใดก็ได้ วนตามหรือทวนเข็มนาฬิกาก็ได้</p>
+    <p class="note"><strong>ข้อ 3.9 เตะผิดลำดับ</strong>ลูกที่เตะผิดลำดับแล้วเข้าประตูไม่ได้คะแนน หุ่นยนต์ต้องกลับไปอ้อมเสาก่อนทำลำดับถัดไป</p>
+    <p class="note"><strong>ภาพสนาม</strong>วาดตามรูปในกติกา สนาม 120 × 120 ซม. ประตูกว้าง 40 ซม. ระยะอื่นเป็นค่าประมาณ ให้ยึดสนามแข่งจริง</p>
+  </section>
+
+  <footer>เครื่องมือฝึกซ้อมสำหรับนักเรียนและครูผู้ฝึกสอน การสุ่มใช้ตัวสุ่มของเบราว์เซอร์ (crypto) ทุกลำดับมีโอกาสออกเท่ากัน</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+  const NS = "http://www.w3.org/2000/svg";
+  const N = 5;
+  const BALL_Y = 625;
+  const posX = p => 200 * p;          // positions 1..5 at 20, 40, 60, 80, 100 cm
+  const POLES = [[300, 960], [900, 960]];
+  const HIST_KEY = "pk-draw-history-v1";
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const $ = id => document.getElementById(id);
+  const el = (tag, attrs, parent) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+
+  /* ---------- build field pieces ---------- */
+  const spots = {}, tags = {};
+  const hex = r => [0,60,120,180,240,300].map(a => {
+    const t = a * Math.PI / 180; return (r*Math.cos(t)).toFixed(1) + "," + (r*Math.sin(t)).toFixed(1);
+  }).join(" ");
+
+  for (let p = 1; p <= N; p++) {
+    const x = posX(p);
+    const g = el("g", { class: "spot", transform: `translate(${x} ${BALL_Y})` }, $("spots"));
+    el("circle", { class: "spot-ring", r: 62, fill: "none", stroke: "#FFD60A", "stroke-width": 7 }, g);
+    el("polygon", { points: hex(46), fill: "#F4A21A", stroke: "#B86F00", "stroke-width": 4 }, g);
+    el("circle", { r: 33, fill: "url(#felt)" }, g);
+    const seam = el("g", { "clip-path": "url(#ballClip)", fill: "none", stroke: "#fff", "stroke-width": 4.5, "stroke-linecap": "round" }, g);
+    el("path", { d: "M-30 -24C-10 -9 -10 9 -30 24" }, seam);
+    el("path", { d: "M30 -24C10 -9 10 9 30 24" }, seam);
+    const lbl = el("text", { class: "pos-label", x, y: 718 }, $("spots"));
+    el("tspan", {}, lbl).textContent = "ตำแหน่งที่ ";
+    el("tspan", { class: "n" }, lbl).textContent = p;
+    spots[p] = g;
+
+    const outer = el("g", { class: "tag", transform: `translate(${x} 0)` }, $("tags"));
+    const body = el("g", { class: "tag-body" }, outer);
+    el("rect", { class: "tag-box", x: -62, y: 420, width: 124, height: 140, rx: 14 }, body);
+    el("polygon", { class: "tag-tip", points: "-15,560 15,560 0,584" }, body);
+    const cap = el("text", { class: "tag-cap", x: 0, y: 456 }, body); cap.textContent = "ลำดับที่";
+    const num = el("text", { class: "tag-num", x: 0, y: 540 }, body); num.textContent = "?";
+    tags[p] = { outer, num };
+    outer.dataset.pos = p;
+  }
+
+  // poles (1.5" PVC ≈ 48 mm) with both loop directions
+  const arcPt = (r, deg) => { const t = deg*Math.PI/180; return [(r*Math.cos(t)).toFixed(1), (r*Math.sin(t)).toFixed(1)]; };
+  POLES.forEach(([cx, cy]) => {
+    const g = el("g", { transform: `translate(${cx} ${cy})` }, $("poles"));
+    const R = 74;
+    const [a1x,a1y] = arcPt(R,-78), [b1x,b1y] = arcPt(R,68);
+    const [a2x,a2y] = arcPt(R,-102), [b2x,b2y] = arcPt(R,112);
+    const arcAttrs = { fill: "none", stroke: "#F3F6EF", "stroke-width": 6, "stroke-linecap": "round", "marker-end": "url(#arrow)", opacity: .85 };
+    el("path", Object.assign({ d: `M${a1x} ${a1y}A${R} ${R} 0 0 1 ${b1x} ${b1y}` }, arcAttrs), g);
+    el("path", Object.assign({ d: `M${a2x} ${a2y}A${R} ${R} 0 0 0 ${b2x} ${b2y}` }, arcAttrs), g);
+    el("circle", { r: 26, fill: "url(#pipe)", stroke: "#7D8A8F", "stroke-width": 3 }, g);
+    el("circle", { r: 17, fill: "#3B4447" }, g);
+    const t = el("text", { class: "field-label", x: 0, y: 128 }, g); t.textContent = "เสา";
+  });
+
+  /* ---------- sequence list ---------- */
+  const seq = $("seq");
+  const rows = {};
+  for (let k = 1; k <= N; k++) {
+    const li = document.createElement("li");
+    li.className = "kick pending";
+    li.dataset.k = k;
+    li.innerHTML = `<span class="k">${k}</span><span class="what">เตะลูกตำแหน่งที่<b>?</b></span>`;
+    seq.appendChild(li);
+    rows[k] = li;
+    const loop = document.createElement("li");
+    if (k < N) { loop.className = "loop"; loop.textContent = "วนอ้อมเสาฝั่งใดก็ได้"; }
+    else { loop.className = "step"; loop.textContent = "กลับเข้ากรอบ Start วางรีโมท แล้วกดหยุดเวลา"; }
+    seq.appendChild(loop);
+  }
+
+  /* ---------- fair random ---------- */
+  function randInt(n) {
+    const buf = new Uint32Array(1);
+    const limit = Math.floor(0x100000000 / n) * n;
+    let x;
+    do { crypto.getRandomValues(buf); x = buf[0]; } while (x >= limit);
+    return x % n;
+  }
+  function shuffle() {
+    const a = [1,2,3,4,5];
+    for (let i = a.length - 1; i > 0; i--) { const j = randInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;           // a[k-1] = position kicked at order k
+  }
+  const valid = s => typeof s === "string" && /^[1-5]{5}$/.test(s) && new Set(s).size === 5;
+
+  /* ---------- sound ---------- */
+  let soundOn = true, actx = null;
+  function beep(freq, dur, vol = .06, type = "square") {
+    if (!soundOn) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = type; o.frequency.value = freq;
+      g.gain.setValueAtTime(vol, actx.currentTime);
+      g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + dur);
+      o.connect(g).connect(actx.destination);
+      o.start(); o.stop(actx.currentTime + dur);
+    } catch (e) {}
+  }
+
+  /* ---------- state + render ---------- */
+  let current = null;   // array of positions by order
+  let busy = false;
+
+  function setTag(p, state, text) {
+    const t = tags[p];
+    t.outer.classList.remove("spin", "locked", "pop");
+    if (state) t.outer.classList.add(state);
+    t.num.textContent = text;
+  }
+  function popTag(p) {
+    const o = tags[p].outer;
+    o.classList.remove("pop"); void o.getBoundingClientRect(); o.classList.add("pop");
+  }
+  function setRow(k, pos, flash) {
+    const r = rows[k];
+    r.classList.toggle("pending", pos == null);
+    r.querySelector("b").textContent = pos == null ? "?" : pos;
+    if (flash && !reduceMotion) { r.classList.remove("flash"); void r.offsetWidth; r.classList.add("flash"); }
+  }
+  function renderStatic(order) {
+    for (let k = 1; k <= N; k++) {
+      const p = order[k - 1];
+      setTag(p, "locked", String(k));
+      setRow(k, p, false);
+    }
+  }
+  function renderEmpty() {
+    for (let p = 1; p <= N; p++) setTag(p, null, "?");
+    for (let k = 1; k <= N; k++) setRow(k, null, false);
+  }
+  function setResult(order, statusText) {
+    current = order;
+    $("status").textContent = statusText;
+    $("copyText").disabled = $("copyLink").disabled = false;
+    $("drawBtn").textContent = "จับฉลากใหม่";
+    const h = "#" + order.join("");
+    if (location.hash !== h) history.replaceState(null, "", h);
+  }
+  const fmt = ts => new Date(ts).toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" });
+
+  function draw() {
+    if (busy) return;
+    busy = true;
+    const btn = $("drawBtn");
+    btn.disabled = true;
+    btn.textContent = "กำลังจับฉลาก…";
+    const order = shuffle();
+    const ts = Date.now();
+    for (let k = 1; k <= N; k++) setRow(k, null, false);
+    $("status").textContent = "กำลังจับฉลาก…";
+
+    const finish = () => {
+      busy = false; btn.disabled = false;
+      addHistory(order.join(""), ts);
+      setResult(order, "จับฉลากเมื่อ " + fmt(ts));
+      btn.focus({ preventScroll: true });
+    };
+
+    if (reduceMotion) { renderStatic(order); finish(); return; }
+
+    const locked = new Set();
+    for (let p = 1; p <= N; p++) setTag(p, "spin", String(1 + randInt(N)));
+    const spin = setInterval(() => {
+      for (let p = 1; p <= N; p++) if (!locked.has(p)) tags[p].num.textContent = String(1 + randInt(N));
+      beep(1400, .02, .025);
+    }, 70);
+
+    const SPIN_MS = 900, STEP_MS = 560;
+    const notes = [523, 587, 659, 784, 1047];
+    for (let k = 1; k <= N; k++) {
+      setTimeout(() => {
+        const p = order[k - 1];
+        locked.add(p);
+        setTag(p, "locked", String(k));
+        popTag(p);
+        setRow(k, p, true);
+        $("status").textContent = `ลำดับที่ ${k} เตะลูกตำแหน่งที่ ${p}`;
+        beep(notes[k - 1], .22, .07, "triangle");
+        if (k === N) { clearInterval(spin); setTimeout(finish, 350); }
+      }, SPIN_MS + (k - 1) * STEP_MS);
+    }
+  }
+
+  /* ---------- history ---------- */
+  function loadHist() { try { return JSON.parse(localStorage.getItem(HIST_KEY)) || []; } catch (e) { return []; } }
+  function saveHist(h) { try { localStorage.setItem(HIST_KEY, JSON.stringify(h)); } catch (e) {} }
+  let hist = loadHist().filter(x => x && valid(x.o) && typeof x.t === "number");
+  function addHistory(o, t) { hist.unshift({ o, t }); hist = hist.slice(0, 30); saveHist(hist); renderHist(); }
+  function renderHist() {
+    const ul = $("histList");
+    ul.innerHTML = "";
+    hist.forEach(({ o, t }) => {
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      b.type = "button";
+      b.innerHTML = `<span>${fmt(t)}</span><span class="digits">${o.split("").join(" ")}</span>`;
+      b.setAttribute("aria-label", `แสดงผลจับฉลากเมื่อ ${fmt(t)} ตำแหน่ง ${o.split("").join(", ")}`);
+      b.addEventListener("click", () => {
+        if (busy) return;
+        const order = o.split("").map(Number);
+        renderStatic(order);
+        setResult(order, "แสดงผลจากประวัติ จับฉลากเมื่อ " + fmt(t));
+        document.querySelector(".pitch").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      });
+      li.appendChild(b); ul.appendChild(li);
+    });
+    $("histCount").textContent = hist.length;
+    $("clearHist").hidden = hist.length === 0;
+  }
+  $("clearHist").addEventListener("click", () => { hist = []; saveHist(hist); renderHist(); toast("ล้างประวัติแล้ว"); });
+
+  /* ---------- copy ---------- */
+  let toastTimer;
+  function toast(msg) {
+    const t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+  }
+  async function copy(text, okMsg) {
+    try { await navigator.clipboard.writeText(text); toast(okMsg); return; } catch (e) {}
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    ta.remove();
+    toast(ok ? okMsg : "คัดลอกไม่ได้ ลองกดค้างที่ข้อความแล้วคัดลอกเอง");
+  }
+  const link = () => location.href.split("#")[0] + "#" + current.join("");
+  $("copyText").addEventListener("click", () => {
+    if (!current) return;
+    const lines = ["ลำดับการเตะจุดโทษ (" + $("status").textContent + ")"];
+    current.forEach((p, i) => lines.push(`ลำดับที่ ${i + 1} เตะตำแหน่งที่ ${p}`));
+    lines.push(link());
+    copy(lines.join("\n"), "คัดลอกผลแล้ว");
+  });
+  $("copyLink").addEventListener("click", () => current && copy(link(), "คัดลอกลิงก์แล้ว"));
+
+  /* ---------- linked highlight (list ↔ field) ---------- */
+  function hl(k, on) {
+    if (!current) return;
+    const p = current[k - 1];
+    rows[k].classList.toggle("hl", on);
+    tags[p].outer.classList.toggle("hl", on);
+    spots[p].classList.toggle("hl", on);
+  }
+  for (let k = 1; k <= N; k++) {
+    rows[k].addEventListener("mouseenter", () => hl(k, true));
+    rows[k].addEventListener("mouseleave", () => hl(k, false));
+  }
+  for (let p = 1; p <= N; p++) {
+    const kOf = () => current ? current.indexOf(p) + 1 : 0;
+    tags[p].outer.addEventListener("mouseenter", () => { const k = kOf(); if (k) hl(k, true); });
+    tags[p].outer.addEventListener("mouseleave", () => { const k = kOf(); if (k) hl(k, false); });
+  }
+
+  /* ---------- tools ---------- */
+  $("drawBtn").addEventListener("click", draw);
+  document.addEventListener("keydown", e => {
+    if (e.code !== "Space" || e.repeat) return;
+    const t = e.target;
+    if (t && (t.closest("button, a, input, textarea, select, summary"))) return;
+    e.preventDefault(); draw();
+  });
+  $("soundBtn").addEventListener("click", () => {
+    soundOn = !soundOn;
+    $("soundBtn").setAttribute("aria-pressed", String(soundOn));
+    $("soundBtn").textContent = soundOn ? "เสียง: เปิด" : "เสียง: ปิด";
+  });
+  const fsBtn = $("fsBtn");
+  if (!document.fullscreenEnabled) fsBtn.hidden = true;
+  fsBtn.addEventListener("click", () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen().catch(() => {});
+  });
+  document.addEventListener("fullscreenchange", () => {
+    fsBtn.textContent = document.fullscreenElement ? "ออกจากเต็มจอ" : "เต็มจอ";
+  });
+
+  /* ---------- load from link ---------- */
+  function fromHash() {
+    const s = location.hash.slice(1);
+    if (busy) return;
+    if (valid(s)) {
+      const order = s.split("").map(Number);
+      if (current && current.join("") === s) return;
+      renderStatic(order);
+      setResult(order, "แสดงผลจากลิงก์ที่แชร์");
+    }
+  }
+  window.addEventListener("hashchange", fromHash);
+  renderEmpty();
+  renderHist();
+  fromHash();
+})();
+</script>
+</body>
+</html>
